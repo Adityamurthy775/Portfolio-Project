@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router";
 import { TypeAnimation } from "react-type-animation";
@@ -30,7 +30,7 @@ function Preloader() {
 
   return (
     <motion.div
-      className="fixed inset-0 bg-black overflow-hidden"
+      className="fixed inset-0 z-10 bg-black/35 overflow-hidden"
       initial={{ y: 0 }}
       animate={
         count === 100 ? { y: "-100%", filter: "blur(10px)" } : { y: 0 }
@@ -96,3 +96,5 @@ function Preloader() {
 }
 
 export default Preloader;
+
+

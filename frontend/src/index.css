@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
@@ -7,3 +7,6 @@
 html, body, #root {
   font-family: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
 }
+
+html { scroll-behavior: smooth; }
+

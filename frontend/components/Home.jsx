@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { motion } from 'motion/react'
 import LightRays from './LightRays';
 import Shuffle from './Shuffle';
@@ -7,7 +7,7 @@ import Navbar from './Navbar';
 import About from './About';
 import ScrollIndicator from './ScrollIndicator';
 import Work from './Work';
-import Footer from './Footer'
+import { CinematicFooter } from './ui/motion-footer'
 
 function Home() {
   const scrollToAbout = (e) => {
@@ -147,13 +147,22 @@ function Home() {
         </div>
       </div>
 
-      <About/>
+      <motion.div
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.12 }}
+        transition={{ duration: 0.9, ease: 'easeOut' }}
+        className='relative z-10'
+      >
+        <About/>
+      </motion.div>
       <Work/>
       <div id='footer'>
-        <Footer/>
+        <CinematicFooter/>
       </div>
     </div>
   );
 }
 
 export default Home;
+

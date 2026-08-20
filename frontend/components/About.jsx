@@ -1,15 +1,15 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 // motion: the animation primitives (motion.div, motion.span, useScroll, etc.)
 // AnimatePresence: enables exit animations when children are removed from the tree.
 // easeOut: standard easing curve used across our transitions.
 import { easeOut, motion, AnimatePresence, easeIn } from 'motion/react'
 import ScrollVelocity from './ScrollVelocity'
 
-/* ────────────────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Animation variants
  * Variants are reusable animation states that motion components can reference
  * via the `variants` prop + an `initial`/`animate` pair like 'hidden'/'visible'.
- * ──────────────────────────────────────────────────────────────────────────── */
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 // Used by the marquee wrapper at the top of the section: fades up from below.
 const SECTION_REVEAL = {
@@ -21,7 +21,7 @@ const SECTION_REVEAL = {
   },
 }
 
-// Education section reveal — same shape as SECTION_REVEAL but with a slightly
+// Education section reveal â€” same shape as SECTION_REVEAL but with a slightly
 // shorter vertical offset (85 vs 100) so the cert cards feel a touch snappier.
 const EDUCATION_REVEL = {
   hidden: { opacity: 0, y: 50 },
@@ -71,7 +71,7 @@ const ITEM1 = {
 }
 
 // Right-column entry: slides in from much further right (250px) so the
-// left/right reveal feels balanced — long sweep on the right, subtle nudge on the left.
+// left/right reveal feels balanced â€” long sweep on the right, subtle nudge on the left.
 const ITEM2 = {
   hidden: { opacity: 0, x: 250 },
   visible: {
@@ -81,11 +81,11 @@ const ITEM2 = {
   },
 }
 
-/* ────────────────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Skill sets
  * Each card pulls from its own list so the "Skillsets & tools" row reads as
  * context-relevant rather than a generic dump of every tech on the resume.
- * ──────────────────────────────────────────────────────────────────────────── */
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 // Tech the user leans on for ML / data work.
 const aiSkills = [
@@ -113,25 +113,25 @@ const fullStackSkills = [
   'Tailwind CSS',
 ]
 
-/* ────────────────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Education & Certifications data
  * Each entry is a self-contained record with the minimum fields the card
  * needs to render. `link` opens the credential in a new tab; set it to
  * `null` if you don't have a public URL yet and the button hides itself.
  *
- *   title    — credential name (large heading)
- *   issuer   — organization that issued it (eyebrow / subtitle)
- *   status   — 'Completed' | 'Ongoing' — drives the badge color
- *   year     — year issued / expected
- *   summary  — 1–2 sentence description of what was learned
- *   link     — full URL to the credential, or null
- * ──────────────────────────────────────────────────────────────────────────── */
+ *   title    â€” credential name (large heading)
+ *   issuer   â€” organization that issued it (eyebrow / subtitle)
+ *   status   â€” 'Completed' | 'Ongoing' â€” drives the badge color
+ *   year     â€” year issued / expected
+ *   summary  â€” 1â€“2 sentence description of what was learned
+ *   link     â€” full URL to the credential, or null
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const education = [
   {
     title: 'B.Tech in Data Science',
     issuer: 'Anurag University',
     status: 'Ongoing',
-    year: '2023 — 2027',
+    year: '2024 - 2028',
     summary:
       'Current CGPA 9.1. Coursework spans data science, machine learning, data analytics, and web development.',
     link: null,
@@ -145,12 +145,12 @@ const certifications = [
     status: 'Completed',
     year: '2024',
     summary:
-      'Completed Harvard\'s CS50 Python course — covered basic to advanced Python concepts and problem solving.',
+      'Completed Harvard\'s CS50 Python course - covered basic to advanced Python concepts and problem solving.',
     link: '/harvad.pdf',
   },
   {
     title: 'Machine Learning Specialization',
-    issuer: 'Coursera · DeepLearning.AI',
+    issuer: 'Coursera - DeepLearning.AI',
     status: 'Ongoing',
     year: '2025',
     summary:
@@ -163,7 +163,7 @@ const certifications = [
     status: 'Completed',
     year: '2025',
     summary:
-      'Completed IBM SkillsBuild AI Fundamentals — covered NLP models, computer vision, and core AI concepts.',
+      'Completed IBM SkillsBuild AI Fundamentals - covered NLP models, computer vision, and core AI concepts.',
     link: '/ibm.pdf',
   },
   {
@@ -172,22 +172,22 @@ const certifications = [
     status: 'Completed',
     year: '2026',
     summary:
-      'Completed the Google Cloud Data Analytics certificate — cloud fundamentals, the data analyst lifecycle, and hands-on labs.',
+      'Completed the Google Cloud Data Analytics certificate - cloud fundamentals, the data analyst lifecycle, and hands-on labs.',
     link: 'https://www.credly.com/badges/046b6a6b-b866-4e60-af7c-b6987d914749/public_url',
   },
 ]
 
-/* ────────────────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * ServiceCard
  * A dashed-border card with corner brackets, a title/subtitle, and a body
  * that animates open on hover and closed on mouse-leave.
  *
  * Props:
- *   title    — large uppercase heading (e.g. "AI & DATA")
- *   subtitle — small caption underneath the title
- *   body     — paragraph shown inside the collapsible region
- *   skills   — array of strings rendered as pills
- * ──────────────────────────────────────────────────────────────────────────── */
+ *   title    â€” large uppercase heading (e.g. "AI & DATA")
+ *   subtitle â€” small caption underneath the title
+ *   body     â€” paragraph shown inside the collapsible region
+ *   skills   â€” array of strings rendered as pills
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function ServiceCard({ title, subtitle, body, skills }) {
   // `hovered` tracks whether the mouse is currently inside the card.
   // The body is open when hovered, closed when not. We default to `false`
@@ -198,13 +198,13 @@ function ServiceCard({ title, subtitle, body, skills }) {
   const open = hovered
 
   return (
-    // Card root — hover handlers live here so the entire card is the hit area.
+    // Card root â€” hover handlers live here so the entire card is the hit area.
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className='relative rounded-md border border-dashed border-white/25 bg-white/[0.02] px-6 py-7 md:px-8 md:py-9'
     >
-      {/* Decorative corner brackets (┌ ┐ └ ┘) — each is a small absolutely-
+      {/* Decorative corner brackets (â”Œ â” â”” â”˜) â€” each is a small absolutely-
           positioned square with two of its borders drawn. */}
       <span className='absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-white/70' />
       <span className='absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-white/70' />
@@ -253,7 +253,7 @@ function ServiceCard({ title, subtitle, body, skills }) {
           </AnimatePresence>
         </div>
 
-        {/* Visual chevron — rotates on hover to hint at the interaction.
+        {/* Visual chevron â€” rotates on hover to hint at the interaction.
             Decorative only (aria-hidden); the actual expand/collapse is
             driven by the card-level hover handlers above. */}
         <motion.span
@@ -280,7 +280,7 @@ function ServiceCard({ title, subtitle, body, skills }) {
   )
 }
 
-/* ────────────────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * CredentialCard
  * A dashed-border card (matching the ServiceCard visual language) with:
  *   - Title + issuer row
@@ -291,7 +291,7 @@ function ServiceCard({ title, subtitle, body, skills }) {
  * The whole card is a link to the credential when `link` is set, so clicking
  * anywhere on it opens the URL in a new tab. When no link is set (e.g. for
  * the B.Tech entry), the card stays non-interactive.
- * ──────────────────────────────────────────────────────────────────────────── */
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function CredentialCard({ title, issuer, status, year, summary, link }) {
   const isOngoing = status === 'Ongoing'
   const Wrapper = link ? 'a' : 'div'
@@ -311,7 +311,7 @@ function CredentialCard({ title, issuer, status, year, summary, link }) {
       {...wrapperProps}
       className='group relative block rounded-md border border-dashed border-white/25 bg-white/[0.02] px-6 py-6 md:px-7 md:py-7 transition-colors duration-300 ease-out hover:border-orange-700 hover:bg-white/[0.04]'
     >
-      {/* Corner brackets — same visual language as ServiceCard. */}
+      {/* Corner brackets â€” same visual language as ServiceCard. */}
       <span className='absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-white/70' />
       <span className='absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-white/70' />
       <span className='absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-white/70' />
@@ -349,7 +349,7 @@ function CredentialCard({ title, issuer, status, year, summary, link }) {
         </div>
       </div>
 
-      {/* Inline "View Certificate" button — appears only when there's a link.
+      {/* Inline "View Certificate" button â€” appears only when there's a link.
           It's also visually integrated (same border treatment) for users who
           don't realize the whole card is clickable. */}
       {link && (
@@ -361,21 +361,21 @@ function CredentialCard({ title, issuer, status, year, summary, link }) {
   )
 }
 
-/* ────────────────────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * About
  * The full <section id="about"> that renders:
  *   1. A scrolling marquee at the top (skill-line ticker).
  *   2. A two-column grid: heading on the left, two ServiceCards stacked on the right.
  *   3. An "Education & Certifications" section with a degree card plus a grid
  *      of credential cards, each linking out to the issuing platform.
- * ──────────────────────────────────────────────────────────────────────────── */
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function About() {
   return (
     <section
       id='about'
-      className='relative w-full bg-black text-white py-16 md:py-20 overflow-hidden'
+      className='relative z-10 w-full scroll-mt-6 bg-black/75 text-white py-16 md:py-20 overflow-hidden'
     >
-      {/* Marquee ticker — fades up from below when it scrolls into view.
+      {/* Marquee ticker â€” fades up from below when it scrolls into view.
           `viewport={{ once: false, amount: 0.3 }}` means the animation
           re-runs every time the section enters/leaves the viewport. */}
       <motion.div
@@ -386,7 +386,7 @@ function About() {
         className='mb-20 md:mb-28'
       >
         <ScrollVelocity
-          texts={['Data Scientist · ML Engineering · Full Stack Developer']}
+          texts={['Data Scientist - ML Engineering - Full Stack Developer']}
           velocity={80}
           className='text-black text-3xl md:text-6xl font-semibold bg-white p-7'
           numCopies={6}
@@ -419,7 +419,7 @@ function About() {
           <ServiceCard
             title='AI & Data'
             subtitle='Building Intelligent Systems'
-            body='Developing AI-powered applications using machine learning, Python, and LLM APIs — with a focus on real-world fraud detection and intelligent automation.'
+            body='Developing AI-powered applications using machine learning, Python, and LLM APIs - with a focus on real-world fraud detection and intelligent automation.'
             skills={aiSkills}
           />
           <ServiceCard
@@ -449,7 +449,7 @@ function About() {
           </h3>
         </motion.div>
 
-        {/* Degree card — full width, separate from the cert grid. */}
+        {/* Degree card â€” full width, separate from the cert grid. */}
         <motion.div
           initial='hidden'
           whileInView='visible'
@@ -464,7 +464,7 @@ function About() {
           ))}
         </motion.div>
 
-        {/* Certifications grid — 1 column on mobile, 2 on tablet+. */}
+        {/* Certifications grid â€” 1 column on mobile, 2 on tablet+. */}
         <motion.div
           initial='hidden'
           whileInView='visible'
@@ -484,3 +484,6 @@ function About() {
 }
 
 export default About
+
+
+
