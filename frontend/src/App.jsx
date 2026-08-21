@@ -3,16 +3,6 @@ import {createBrowserRouter,RouterProvider} from 'react-router'
 import Preloader from '../components/Preloader'
 import Home from '../components/Home'
 import About from '../components/About'
-import TubesCursor from '../components/ui/tubes-curor'
-
-function PageWithCursor({ children }) {
-  return (
-    <>
-      <TubesCursor showContent={false} />
-      {children}
-    </>
-  )
-}
 
 function App() {
   const reactobj=createBrowserRouter([
@@ -22,11 +12,11 @@ function App() {
     },
     {
       path:'/home',
-      element:<PageWithCursor><Home/></PageWithCursor>
+      element:<Home/>
     }
     ,{
       path:'/about',
-      element:<PageWithCursor><About/></PageWithCursor>
+      element:<About/>
     }
   ])
   return (
@@ -37,5 +27,6 @@ function App() {
 }
 
 export default App
+
 
 

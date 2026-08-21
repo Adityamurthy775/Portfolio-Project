@@ -10,3 +10,72 @@ html, body, #root {
 
 html { scroll-behavior: smooth; }
 
+
+:root {
+  --animation-iteration: infinite;
+}
+
+@keyframes cosmic-anim-star {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+@keyframes cosmic-anim-gravity {
+  0% { transform: translateY(-26px); opacity: 0; }
+  30%, 80% { letter-spacing: 24px; padding-left: 24px; transform: translateY(0); opacity: 1; }
+  92%, 100% { letter-spacing: 20px; padding-left: 20px; transform: translateY(-4px); opacity: 0; }
+}
+
+.cosmic-parallax-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 72%, #241032 0%, #0c0715 34%, #020204 76%);
+}
+
+.cosmic-stars, .cosmic-stars-medium, .cosmic-stars-large {
+  position: absolute;
+  left: 0;
+  top: 2000px;
+  border-radius: 999px;
+  background: #fff;
+  animation-name: cosmic-anim-star;
+  animation-timing-function: linear;
+  animation-iteration-count: var(--animation-iteration);
+}
+
+.cosmic-stars { width: 2px; height: 2px; animation-duration: 50s; }
+.cosmic-stars-medium { width: 3px; height: 3px; animation-duration: 100s; }
+.cosmic-stars-large { width: 4px; height: 4px; animation-duration: 150s; }
+
+.cosmic-title, .cosmic-subtitle {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  width: 90%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .8);
+}
+
+.cosmic-title {
+  top: 28%;
+  font-size: clamp(2.5rem, 8vw, 8rem);
+  font-weight: 800;
+  letter-spacing: .12em;
+  animation: cosmic-anim-gravity 8s ease-in-out var(--animation-iteration);
+}
+
+.cosmic-subtitle {
+  top: 48%;
+  font-size: clamp(.8rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: .2em;
+  opacity: .8;
+}
+
+
+

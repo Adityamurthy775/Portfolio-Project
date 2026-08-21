@@ -1,6 +1,5 @@
 ﻿import React from 'react'
 import { motion } from 'motion/react'
-import LightRays from './LightRays';
 import Shuffle from './Shuffle';
 import TextType from './TextType';
 import Navbar from './Navbar';
@@ -8,6 +7,7 @@ import About from './About';
 import ScrollIndicator from './ScrollIndicator';
 import Work from './Work';
 import { CinematicFooter } from './ui/motion-footer'
+import { CosmicParallaxBg } from './ui/parallax-cosmic-background'
 
 function Home() {
   const scrollToAbout = (e) => {
@@ -19,7 +19,10 @@ function Home() {
   }
 
   return (
-    <div className='flex flex-col text-white relative'>
+    <div className='relative flex min-h-screen flex-col text-white'>
+      <div className='pointer-events-none absolute inset-x-0 top-0 z-0 h-screen'>
+        <CosmicParallaxBg head='Aditya Murthi' text='Full Stack Developer, Data Scientist, ML Engineer, Data Analyst' loop={true} showContent={false} className='h-full w-full' />
+      </div>
       {/* Navbar pinned to the top */}
       <div className='relative z-10 w-full'>
         <Navbar/>
@@ -27,21 +30,6 @@ function Home() {
 
       {/* Hero Section */}
       <div className='relative min-h-screen flex flex-col text-white px-6 overflow-hidden'>
-        {/* LightRays Background */}
-        <div className='absolute inset-0 z-0'>
-          <LightRays
-            raysOrigin="top-center"
-            raysColor="#ffffff"
-            raysSpeed={1.5}
-            lightSpread={0.8}
-            rayLength={1.2}
-            followMouse={true}
-            mouseInfluence={0.1}
-            noiseAmount={0.1}
-            distortion={0.05}
-          />
-        </div>
-
         {/* Gradient Overlay */}
         <div className='absolute inset-0 z-[1] bg-gradient-to-b from-black/20 via-transparent to-black/60' />
 
@@ -75,7 +63,7 @@ function Home() {
                   stagger={0.03}
                   threshold={0.1}
                   triggerOnce={true}
-                  triggerOnHover={true}
+                  triggerOnHover={false}
                   respectReducedMotion={true}
                   tag="span"
                   textAlign="center"
@@ -154,7 +142,9 @@ function Home() {
         transition={{ duration: 0.9, ease: 'easeOut' }}
         className='relative z-10'
       >
+        <motion.div initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.12 }} transition={{ duration: 0.9, ease: 'easeOut' }} className='relative z-10'>
         <About/>
+      </motion.div>
       </motion.div>
       <Work/>
       <div id='footer'>
