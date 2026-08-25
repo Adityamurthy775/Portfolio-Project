@@ -4,6 +4,7 @@
 // easeOut: standard easing curve used across our transitions.
 import { easeOut, motion, AnimatePresence, easeIn } from 'motion/react'
 import ScrollVelocity from './ScrollVelocity'
+import OptionWheel from './ui/OptionWheel'
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Animation variants
@@ -93,9 +94,7 @@ const aiSkills = [
   'Machine Learning',
   'Data Science',
   'scikit-learn',
-  'Algorithms',
   'LLMs',
-  'TF-IDF',
   'SQL',
 ]
 
@@ -479,11 +478,45 @@ function About() {
           ))}
         </motion.div>
       </div>
-    </section>
+
+      {/* Relevant skills wheel */}
+      <motion.div
+        initial='hidden'
+        whileInView='visible'
+        viewport={{ once: false, amount: 0.2 }}
+        variants={EDUCATION_REVEL}
+        className='mx-auto mt-32 max-w-6xl px-6'
+      >
+        <div className='mb-8'>
+          <p className='text-xs font-semibold uppercase tracking-[0.2em] text-white/50'>Relevant skills</p>
+          <h3 className='mt-3 text-3xl font-semibold tracking-tight text-white md:text-5xl'>Tools I use to build.</h3>
+        </div>
+        <div className='relative h-[28rem] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]'>
+          <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,.13),transparent_58%)]' />
+          <OptionWheel
+            items={[...aiSkills, ...fullStackSkills]}
+            defaultSelected={2}
+            side='left'
+            fontSize={2.25}
+            spacing={1.45}
+            curve={1.15}
+            tilt={5}
+            blur={1.5}
+            fade={0.18}
+            inset={48}
+            loop
+            draggable
+            textColor='#777777'
+            activeColor='#ffffff'
+          />
+        </div>
+      </motion.div>    </section>
   )
 }
 
 export default About
+
+
 
 
 
