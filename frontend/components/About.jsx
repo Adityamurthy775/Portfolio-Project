@@ -4,7 +4,8 @@
 // easeOut: standard easing curve used across our transitions.
 import { easeOut, motion, AnimatePresence, easeIn } from 'motion/react'
 import ScrollVelocity from './ScrollVelocity'
-import OptionWheel from './ui/OptionWheel'
+import { IconFolder } from './ui/icon-folder'
+import { Braces, BrainCircuit, ChartBar, Sparkles, Database, Code, Workflow, Zap, Server, Wind, Layers } from 'lucide-react'
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Animation variants
@@ -92,9 +93,14 @@ const ITEM2 = {
 const aiSkills = [
   'Python',
   'Machine Learning',
+  'Deep Learning',
   'Data Science',
   'scikit-learn',
+  'pandas',
+  'NumPy',
   'LLMs',
+  'LangChain',
+  'RAG',
   'SQL',
 ]
 
@@ -103,13 +109,18 @@ const fullStackSkills = [
   'HTML',
   'CSS',
   'Javascript',
+  'React',
+  'Node.js',
   'Express',
   'FastAPI',
   'REST-API',
-  'Node.js',
+  'JWT Auth',
   'MongoDB',
-  'React',
+  'MySQL',
+  'Redis',
   'Tailwind CSS',
+  'Docker',
+  'Git',
 ]
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -149,11 +160,11 @@ const certifications = [
   },
   {
     title: 'Machine Learning Specialization',
-    issuer: 'Coursera - DeepLearning.AI',
-    status: 'Ongoing',
+    issuer: 'Coursera - DeepLearning.AI (Andrew Ng)',
+    status: 'Completed',
     year: '2025',
     summary:
-      'Currently in progress. Completed 2 of 3 modules covering ML fundamentals, supervised learning, and best practices.',
+      'Completed all 3 modules covering ML fundamentals, supervised learning, advanced learning algorithms, and best practices.',
     link: 'https://www.coursera.org/specializations/machine-learning-introduction',
   },
   {
@@ -173,6 +184,15 @@ const certifications = [
     summary:
       'Completed the Google Cloud Data Analytics certificate - cloud fundamentals, the data analyst lifecycle, and hands-on labs.',
     link: 'https://www.credly.com/badges/046b6a6b-b866-4e60-af7c-b6987d914749/public_url',
+  },
+  {
+    title: 'MERN Stack Development',
+    issuer: 'Suntek Corp & WiseAcad',
+    status: 'Completed',
+    year: '2026',
+    summary:
+      'Completed an 8-month DSA & MERN Stack advanced training program covering data structures, algorithms, and full-stack web development.',
+    link: '/suntek-mern.pdf',
   },
 ]
 
@@ -213,7 +233,7 @@ function ServiceCard({ title, subtitle, body, skills }) {
       <div className='flex items-start justify-between gap-6'>
         <div className='flex-1'>
           {/* Title + subtitle stay visible regardless of hover state. */}
-          <h3 className='text-3xl md:text-5xl font-bold tracking-tight text-white uppercase'>
+          <h3 className='text-2xl md:text-3xl font-bold tracking-tight text-white uppercase'>
             {title}
           </h3>
           <p className='mt-2 text-sm md:text-base text-white/60'>{subtitle}</p>
@@ -241,7 +261,7 @@ function ServiceCard({ title, subtitle, body, skills }) {
                 <ul className='mt-3 flex flex-wrap gap-2 list-none'>
                   {skills.map((skill) => (
                     <li key={skill}>
-                      <span className='inline-block rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs md:text-sm font-medium text-white/85 transition-colors duration-300 ease-out hover:border-orange-700 hover:bg-orange-700 hover:text-white'>
+                      <span className='inline-block rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs md:text-sm font-medium text-white/85 transition-colors duration-300 ease-out hover:border-red-700 hover:bg-red-700 hover:text-white'>
                         {skill}
                       </span>
                     </li>
@@ -308,7 +328,7 @@ function CredentialCard({ title, issuer, status, year, summary, link }) {
     // visitors can click anywhere on it to open the credential.
     <Wrapper
       {...wrapperProps}
-      className='group relative block rounded-md border border-dashed border-white/25 bg-white/[0.02] px-6 py-6 md:px-7 md:py-7 transition-colors duration-300 ease-out hover:border-orange-700 hover:bg-white/[0.04]'
+      className='group relative block rounded-md border border-dashed border-white/25 bg-white/[0.02] px-6 py-6 md:px-7 md:py-7 transition-colors duration-300 ease-out hover:border-red-700 hover:bg-white/[0.04]'
     >
       {/* Corner brackets â€” same visual language as ServiceCard. */}
       <span className='absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-white/70' />
@@ -333,7 +353,7 @@ function CredentialCard({ title, issuer, status, year, summary, link }) {
               className={[
                 'inline-block rounded-full px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-semibold',
                 isOngoing
-                  ? 'bg-orange-700/15 text-orange-400 border border-orange-700/40'
+                  ? 'bg-red-700/15 text-red-400 border border-red-700/40'
                   : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30',
               ].join(' ')}
             >
@@ -352,7 +372,7 @@ function CredentialCard({ title, issuer, status, year, summary, link }) {
           It's also visually integrated (same border treatment) for users who
           don't realize the whole card is clickable. */}
       {link && (
-        <div className='mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-white/70 transition-colors duration-300 ease-out group-hover:text-orange-700'>
+        <div className='mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-white/70 transition-colors duration-300 ease-out group-hover:text-red-700'>
           View Certificate
         </div>
       )}
@@ -382,12 +402,13 @@ function About() {
         whileInView='visible'
         viewport={{ once: false, amount: 0.3 }}
         variants={SECTION_REVEAL}
-        className='mb-20 md:mb-28'
+        className='mb-12 md:mb-16'
       >
         <ScrollVelocity
           texts={['Data Scientist - ML Engineering - Full Stack Developer']}
           velocity={80}
-          className='text-black text-3xl md:text-6xl font-semibold bg-white p-7'
+          className='text-black text-lg md:text-2xl font-semibold'
+          parallaxClassName='bg-white py-5'
           numCopies={6}
         />
       </motion.div>
@@ -407,7 +428,7 @@ function About() {
           <p className='text-xs uppercase tracking-[0.2em] text-white/50 font-semibold'>
             About
           </p>
-          <h2 className='mt-4 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight text-white'>
+          <h2 className='mt-4 text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-tight leading-[1.12] text-white'>
             Building at the intersection of data, design, and code.
           </h2>
         </motion.div>
@@ -443,7 +464,7 @@ function About() {
           <p className='text-xs uppercase tracking-[0.2em] text-white/50 font-semibold'>
             Education &amp; Certifications
           </p>
-          <h3 className='mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white'>
+          <h3 className='mt-3 text-2xl md:text-4xl font-semibold tracking-tight text-white'>
             Degrees &amp; Credentials
           </h3>
         </motion.div>
@@ -479,35 +500,47 @@ function About() {
         </motion.div>
       </div>
 
-      {/* Relevant skills wheel */}
+      {/* Relevant skills — glass folders fanning out each stack's tools */}
       <motion.div
+        id='skills'
         initial='hidden'
         whileInView='visible'
         viewport={{ once: false, amount: 0.2 }}
         variants={EDUCATION_REVEL}
-        className='mx-auto mt-32 max-w-6xl px-6'
+        className='mx-auto mt-32 max-w-6xl scroll-mt-24 px-6'
       >
         <div className='mb-8'>
           <p className='text-xs font-semibold uppercase tracking-[0.2em] text-white/50'>Relevant skills</p>
           <h3 className='mt-3 text-3xl font-semibold tracking-tight text-white md:text-5xl'>Tools I use to build.</h3>
         </div>
-        <div className='relative h-[28rem] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]'>
-          <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,.13),transparent_58%)]' />
-          <OptionWheel
-            items={[...aiSkills, ...fullStackSkills]}
-            defaultSelected={2}
-            side='left'
-            fontSize={2.25}
-            spacing={1.45}
-            curve={1.15}
-            tilt={5}
-            blur={1.5}
-            fade={0.18}
-            inset={48}
-            loop
-            draggable
-            textColor='#777777'
-            activeColor='#ffffff'
+        <div className='relative overflow-hidden grid grid-cols-1 justify-items-center gap-10 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-14 md:grid-cols-2'>
+          <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,38,38,.14),transparent_58%)]' />
+          <IconFolder
+            title='AI & Data'
+            tags={['Python', 'Machine Learning', 'Data Science', 'LLMs', 'SQL']}
+            icons={[
+              { label: 'Python', background: 'linear-gradient(135deg,#1a1a1a,#000000)', node: <Braces size='55%' strokeWidth={1.5} /> },
+              { label: 'Machine Learning', background: 'linear-gradient(135deg,#dc2626,#7f1d1d)', node: <BrainCircuit size='55%' strokeWidth={1.5} /> },
+              { label: 'Data Science', background: 'linear-gradient(135deg,#2a2a2a,#101010)', node: <ChartBar size='55%' strokeWidth={1.5} /> },
+              { label: 'LLMs', background: 'linear-gradient(135deg,#ef4444,#b91c1c)', node: <Sparkles size='55%' strokeWidth={1.5} /> },
+              { label: 'SQL', background: 'linear-gradient(135deg,#1f1f1f,#0a0a0a)', node: <Database size='55%' strokeWidth={1.5} /> },
+            ]}
+            defaultOpen
+            spread={64}
+          />
+          <IconFolder
+            title='Full Stack'
+            tags={['HTML', 'CSS', 'Javascript', 'React', 'FastAPI', 'Node.js', 'MongoDB', 'Tailwind CSS']}
+            icons={[
+              { label: 'HTML / CSS', background: 'linear-gradient(135deg,#dc2626,#7f1d1d)', node: <Code size='55%' strokeWidth={1.5} /> },
+              { label: 'React', background: 'linear-gradient(135deg,#262626,#0d0d0d)', node: <Layers size='55%' strokeWidth={1.5} style={{ color: '#61dafb' }} /> },
+              { label: 'FastAPI', background: 'linear-gradient(135deg,#ef4444,#991b1b)', node: <Zap size='55%' strokeWidth={1.5} /> },
+              { label: 'Node.js', background: 'linear-gradient(135deg,#1c1c1c,#050505)', node: <Server size='55%' strokeWidth={1.5} /> },
+              { label: 'MongoDB', background: 'linear-gradient(135deg,#b91c1c,#450a0a)', node: <Database size='55%' strokeWidth={1.5} /> },
+              { label: 'Tailwind CSS', background: 'linear-gradient(135deg,#292929,#111111)', node: <Wind size='55%' strokeWidth={1.5} /> },
+              { label: 'REST API', background: 'linear-gradient(135deg,#dc2626,#991b1b)', node: <Workflow size='55%' strokeWidth={1.5} /> },
+            ]}
+            spread={64}
           />
         </div>
       </motion.div>    </section>

@@ -1,0 +1,295 @@
+/* Sterling Gate kinetic navigation
+   Component-scoped styles.
+
+   GSAP owns the transform / opacity of .menu-content, .backdrop-layer,
+   .nav-link and .menu-button-text p — never set those in CSS, GSAP will
+   overwrite them. */
+
+.site-header-wrapper {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* At the top of the page the header floats over the hero, so it only needs
+   a soft scrim. Once the page scrolls, it becomes an opaque bar - without
+   this the logo collides with full-bleed light content (the About marquee). */
+.site-header-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent
+  );
+  transition: background-color 0.3s ease;
+}
+
+.site-header-wrapper.is-scrolled::before {
+  background: #05050a;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.header {
+  padding: clamp(1rem, 2.5vw, 1.75rem) 0;
+}
+
+.container.is--full {
+  width: 100%;
+  max-width: var(--size-container);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #fff;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.nav-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.nav-logo-name {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.nav-row__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: auto;
+}
+
+.nav-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.menu-button-text {
+  position: relative;
+  overflow: hidden;
+  height: 1.6rem;
+  width: 4.5rem;
+  text-align: left;
+}
+
+.menu-button-text p {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1.6rem;
+  margin: 0;
+  line-height: 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-button-text p + p {
+  top: 1.6rem;
+}
+
+.p-large {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.icon-wrap {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.menu-button-icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+}
+
+.fullscreen-menu-container {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.nav-overlay-wrapper {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: auto;
+}
+
+.nav-overlay-wrapper[data-nav="open"] {
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 3, 6, 0.78);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Classic panel: the menu occupies the right half of the viewport and
+   slides in from the right, leaving the page visible on the left. */
+.menu-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(50vw, 34rem);
+  overflow: hidden;
+  background: #08080c;
+}
+
+.menu-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop-layer.first {
+  z-index: 3;
+  background: rgba(99, 102, 241, 0.16);
+}
+
+.backdrop-layer.second {
+  z-index: 2;
+  background: rgba(139, 92, 246, 0.14);
+}
+
+.backdrop-layer:not(.first):not(.second) {
+  z-index: 1;
+  background: #08080c;
+}
+
+.menu-content-wrapper {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: right;
+}
+
+.menu-list-item {
+  overflow: hidden;
+  text-align: right;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.15rem 0;
+  color: #fff;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav-link-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  transition: color 0.35s ease;
+}
+
+.nav-link-hover-bg {
+  position: absolute;
+  right: 0;
+  bottom: 0.15em;
+  width: 100%;
+  height: 0.09em;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--cubic-default);
+}
+
+.nav-link:hover .nav-link-hover-bg,
+.nav-link:focus-visible .nav-link-hover-bg {
+  transform: scaleX(1);
+}
+
+.nav-link:hover .nav-link-text,
+.nav-link:focus-visible .nav-link-text {
+  color: #c7d2fe;
+}
+
+@media (max-width: 768px) {
+  .menu-content {
+    width: 100%;
+  }
+
+  .menu-content-wrapper {
+    align-items: flex-end;
+    padding-bottom: clamp(4rem, 18vh, 8rem);
+  }
+
+  .menu-list {
+    text-align: left;
+  }
+
+  .menu-list-item {
+    text-align: left;
+  }
+
+  .nav-link-hover-bg {
+    right: auto;
+    left: 0;
+    transform-origin: left center;
+  }
+}

@@ -1,4 +1,5 @@
 ﻿@import "tailwindcss";
+@import "tw-animate-css";
 
 @theme {
   --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
@@ -13,6 +14,18 @@ html { scroll-behavior: smooth; }
 
 :root {
   --animation-iteration: infinite;
+
+  --color-primary: #6366f1;
+  --color-dark: #131313;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-800: #262626;
+  --size-container: 1400px;
+  --container-padding: 2em;
+  --section-padding: 4em;
+  --gap: 1.5em;
+  --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
 }
 
 @keyframes cosmic-anim-star {
@@ -24,6 +37,12 @@ html { scroll-behavior: smooth; }
   0% { transform: translateY(-26px); opacity: 0; }
   30%, 80% { letter-spacing: 24px; padding-left: 24px; transform: translateY(0); opacity: 1; }
   92%, 100% { letter-spacing: 20px; padding-left: 20px; transform: translateY(-4px); opacity: 0; }
+}
+
+/* Hero gradient bars: blur the layer so the sub-pixel seams between
+   adjacent bars dissolve and the field reads as one continuous glow. */
+.hero-gradient-bars {
+  filter: blur(28px);
 }
 
 .cosmic-parallax-container {
@@ -78,4 +97,11 @@ html { scroll-behavior: smooth; }
 }
 
 
-
+/* Blue hour
+ * GLASS INDIGO #EAF2F9
+ * MOONWASH BLUE #D3E3F0
+ * SKY HAZE #A9C4DB
+ * RIVER INDIGO #7FA0C2
+ * GLAZED AZURE #54779F
+ * DEEP HANADA #324E78
+ */

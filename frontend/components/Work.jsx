@@ -20,6 +20,13 @@ const internships = [
 
 const projects = [
   {
+    title: 'CampusFlow',
+    tech: 'React, Vite, Tailwind CSS, Node.js, Express.js, MongoDB',
+    year: '2026',
+    summary: 'A full-stack campus management platform with a REST API spanning students, faculty, courses, assignments, attendance, placements, events, and requests. JWT auth with role-based access, file uploads, rate limiting, and architecture docs.',
+    link: 'https://campusflow-nplz.onrender.com/',
+  },
+  {
     title: 'Trello Clone',
     tech: 'React, Node.js, MongoDB, JavaScript',
     year: '2026',
@@ -48,7 +55,7 @@ function ResumeCard({ item, badge }) {
       href={item.link}
       target='_blank'
       rel='noopener noreferrer'
-      className='group relative block rounded-md border border-dashed border-white/30 bg-black/20 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-400 hover:bg-black/35 md:p-8'
+      className='group relative block rounded-md border border-dashed border-white/30 bg-black/20 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-red-400 hover:bg-black/35 md:p-8'
     >
       <span className='absolute -left-px -top-px h-4 w-4 border-l-2 border-t-2 border-white/80' />
       <span className='absolute -right-px -top-px h-4 w-4 border-r-2 border-t-2 border-white/80' />
@@ -56,14 +63,14 @@ function ResumeCard({ item, badge }) {
       <span className='absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-white/80' />
       <div className='flex items-start justify-between gap-4'>
         <div>
-          <p className='text-xs font-bold uppercase tracking-[0.2em] text-orange-300'>{badge}</p>
+          <p className='text-xs font-bold uppercase tracking-[0.2em] text-red-300'>{badge}</p>
           <h3 className='mt-3 text-2xl font-bold tracking-tight md:text-4xl'>{item.title}</h3>
           <p className='mt-2 text-sm text-white/60'>{item.company || item.tech} - {item.year}</p>
         </div>
-        <span className='text-2xl text-orange-300 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1'>↗</span>
+        <span className='text-2xl text-red-300 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1'>↗</span>
       </div>
       <p className='mt-8 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg'>{item.summary}</p>
-      <p className='mt-8 text-xs font-bold uppercase tracking-[0.2em] text-white/55 group-hover:text-orange-300'>View details</p>
+      <p className='mt-8 text-xs font-bold uppercase tracking-[0.2em] text-white/55 group-hover:text-red-300'>View details</p>
     </a>
   )
 }

@@ -1,75 +1,93 @@
 ﻿import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { useNavigate } from 'react-router'
-import { DotGlobeHero } from './ui/globe-hero'
 
-const WORDS = ['Design', 'Prototype', 'Build', 'Deploy']
+const EASE = [0.76, 0, 0.24, 1]
 
-function Preloader() {
-  const [count, setCount] = useState(0)
-  const navigate = useNavigate()
+// module-level so StrictMode's double mount in dev resumes instead of restarting the bar
+let progress = 0
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCount((previous) => (previous >= 100 ? 100 : previous + 1))
-    }, 17)
-    return () => clearInterval(timer)
-  }, [])
+function Preloader({ onDone }) {
+  const [count, setCount] = useState(progress)
+  const [exiting, setExiting] = useState(false)
+  const [gone, setGone] = useState(false)
 
   useEffect(() => {
-    if (count !== 100) return undefined
-    const timer = setTimeout(() => navigate('/home'), 1000)
-    return () => clearTimeout(timer)
-  }, [count, navigate])
+    if (count >= 100) return undefined
+    const t = setTimeout(() => {
+      setCount(() => {
+        progress = Math.min(100, progress + 1)
+        return progress
+      })
+    }, 30)
+    return () => clearTimeout(t)
+  }, [count])
 
-  const word = WORDS[Math.min(Math.floor(count / 25), WORDS.length - 1)]
+  useEffect(() => {
+    if (count < 100) return undefined
+    const start = setTimeout(() => {
+      setExiting(true)
+      onDone?.()
+    }, 600)
+    const end = setTimeout(() => {
+      progress = 0
+      setGone(true)
+    }, 1750)
+    return () => {
+      clearTimeout(start)
+      clearTimeout(end)
+    }
+  }, [count, onDone])
+
+  if (gone) return null
 
   return (
     <motion.div
-      className='fixed inset-0 z-10 overflow-hidden'
-      initial={{ opacity: 1 }}
-      animate={count === 100 ? { opacity: 0 } : { opacity: 1 }}
-      transition={{ duration: 0.7 }}
+      className='fixed inset-0 z-[100] overflow-hidden bg-[#0b0b0b]'
+      initial={{ clipPath: 'circle(150% at 50% 50%)' }}
+      animate={exiting ? { clipPath: 'circle(0% at 50% 50%)' } : {}}
+      transition={{ duration: 1.05, ease: EASE, delay: 0.4 }}
     >
-      <DotGlobeHero rotationSpeed={0.004} globeRadius={1.15}>
-        <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,.1),transparent_48%)]' />
-
-        <div className='absolute left-1/2 top-[7%] z-10 -translate-x-1/2'>
-          <div className='relative inline-flex items-center gap-4 rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white/85 shadow-2xl backdrop-blur-xl'>
-            <span className='h-2.5 w-2.5 animate-pulse rounded-full bg-white/50' />
-            <span>Aditya Murthi</span>
-            <span className='h-2.5 w-2.5 animate-pulse rounded-full bg-white/50' />
-          </div>
+      <motion.div
+        className='absolute inset-0 flex flex-col px-8 py-8 text-white md:px-14 md:py-10'
+        animate={exiting ? { opacity: 0, scale: 1.05 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.45, ease: EASE }}
+      >
+        {/* top row: kicker left, date-style counter right */}
+        <div className='flex items-start justify-between text-xs font-semibold uppercase tracking-[0.22em] text-white/75 md:text-sm md:tracking-[0.18em]'>
+          <span>Full Stack &amp; Data</span>
+          <span className='flex items-start gap-2 tabular-nums leading-none text-white'>
+            <span
+              className='font-black normal-case tracking-normal text-red-500 text-[clamp(1.6rem,5vw,3.5rem)]'
+            >
+              {String(count).padStart(3, '0')}%
+            </span>
+            <span aria-hidden className='mt-1 text-base md:text-lg text-white/70'>→</span>
+          </span>
         </div>
 
-        <div className='absolute right-8 top-8 z-10 text-5xl font-semibold tracking-tight text-white/85 md:right-12 md:top-10 md:text-8xl'>
-          {String(count).padStart(2, '0')}%
+        {/* center poster: giant lowercase word */}
+        <div className='flex flex-1 items-center justify-center'>
+          <h1 className='m-0 select-none font-black lowercase leading-[0.8] tracking-[-0.05em] text-white text-[clamp(4rem,17vw,15rem)]'>
+            portfolio
+          </h1>
         </div>
 
-        <div className='relative z-10 flex w-full max-w-5xl flex-col items-center px-6 text-center'>
+        {/* thin red progress line */}
+        <div className='mb-5 h-[2px] w-full bg-white/10'>
           <motion.div
-            key={word}
-            initial={{ opacity: 0, y: 30, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.55 }}
-            className='mb-10'
-          >
-            <p className='text-6xl font-light tracking-tight text-white/75 md:text-8xl'>{word}</p>
-            <p className='mt-1 text-[clamp(4rem,12vw,10rem)] font-black uppercase leading-[.82] tracking-[-.08em] text-white'>
-              {word}
-            </p>
-          </motion.div>
-
-          <div className='h-3 w-full max-w-4xl overflow-hidden rounded-full bg-white/15 shadow-[0_0_30px_rgba(255,255,255,.2)]'>
-            <motion.div
-              className='h-full rounded-full bg-white'
-              animate={{ width: count + '%' }}
-              transition={{ ease: 'linear', duration: 0.1 }}
-            />
-          </div>
-          <p className='mt-5 text-xs uppercase tracking-[0.35em] text-white/55'>Loading portfolio</p>
+            className='h-full bg-red-600'
+            animate={{ width: `${count}%` }}
+            transition={{ ease: 'linear', duration: 0.1 }}
+          />
         </div>
-      </DotGlobeHero>
+
+        {/* bottom meta row */}
+        <div className='flex flex-wrap items-center justify-between gap-3 text-xs text-white/70 md:text-sm'>
+          <span>@adityamurthi</span>
+          <span>adityamurthi570@gmail.com</span>
+          <span>Hyderabad, India</span>
+        </div>
+      </motion.div>
     </motion.div>
   )
 }

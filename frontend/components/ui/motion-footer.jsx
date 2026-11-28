@@ -22,7 +22,7 @@ const MagneticButton = forwardRef(function MagneticButton({ as: Component = 'but
 })
 
 function Marquee() {
-  return <div className='flex items-center gap-12 px-6'><span>Intelligent Solutions</span><span className='text-orange-400'>&#10022;</span><span>Creative Development</span><span className='text-violet-400'>&#10022;</span><span>Data & Design</span><span className='text-orange-400'>&#10022;</span><span>Always Learning</span></div>
+  return <div className='flex items-center gap-12 px-6'><span>Intelligent Solutions</span><span className='text-red-400'>&#10022;</span><span>Creative Development</span><span className='text-red-400'>&#10022;</span><span>Data & Design</span><span className='text-red-400'>&#10022;</span><span>Always Learning</span></div>
 }
 
 export function CinematicFooter() {
@@ -40,7 +40,7 @@ export function CinematicFooter() {
     <style dangerouslySetInnerHTML={{ __html: styles }} />
     <div ref={wrapperRef} className='relative h-screen w-full' style={{ clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)' }}>
       <footer className='cinematic-footer-wrapper fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#050505]/85 text-white'>
-        <div className='footer-breathe pointer-events-none absolute left-1/2 top-1/2 z-0 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(circle,rgba(249,115,22,.18),rgba(124,58,237,.16)_40%,transparent_70%)] blur-[80px]' />
+        <div className='footer-breathe pointer-events-none absolute left-1/2 top-1/2 z-0 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(circle,rgba(220,38,38,.18),rgba(153,27,27,.16)_40%,transparent_70%)] blur-[80px]' />
         <div className='footer-grid pointer-events-none absolute inset-0 z-0' />
         <div ref={giantRef} className='footer-giant-text pointer-events-none absolute -bottom-[5vh] left-[45%] z-0 -translate-x-1/2 select-none whitespace-nowrap'>ADITYA</div>
         <div className='absolute left-0 top-12 z-10 w-full -rotate-2 scale-110 overflow-hidden border-y border-white/10 bg-black/60 py-4 backdrop-blur-md'><div className='footer-marquee flex w-max text-xs font-bold uppercase tracking-[.3em] text-white/60 md:text-sm'><Marquee /><Marquee /></div></div>
